@@ -82,6 +82,7 @@ def _get_table_one_df(filterset, fields):
             "The filter set returned no data. Please check the filter set and try again."
         )
 
+    extracted_columns = set()
     for field in fields:
         if "." in field:
             # Split the field by '.' to get the nested fields
@@ -103,8 +104,10 @@ def _get_table_one_df(filterset, fields):
                     )
                 )
 
-                # Drop the original column if requested
-                df = df.drop(base_field, axis="columns")
+                extracted_columns.add(base_field)
+
+    # Drop the original columns only now, several fields can come from the same one
+    df = df.drop(columns=list(extracted_columns))
 
     return df
 
