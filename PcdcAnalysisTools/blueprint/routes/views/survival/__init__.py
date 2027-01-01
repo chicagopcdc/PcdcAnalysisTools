@@ -135,7 +135,7 @@ def fetch_data(config, filters, efs_flag):
         dict_tmp = each.get(node)
         if dict_tmp:
             for n in dict_tmp:
-                if n.get(disease_phase) == "Initial Diagnosis" and n.get(age_at_disease_phase) and n.get(age_at_disease_phase) >= 0:
+                if n.get(disease_phase) == "Initial Diagnosis" and n.get(age_at_disease_phase) is not None and n.get(age_at_disease_phase) >= 0:
                     if age_at_disease_phase not in each or n.get(age_at_disease_phase) < each[age_at_disease_phase]:
                         each[age_at_disease_phase] = n.get(age_at_disease_phase)
         if age_at_disease_phase in each:
